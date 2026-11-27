@@ -30,7 +30,7 @@ main { position: relative; z-index: 1; width: 100%; max-width: 440px; padding: 3
 .letter { display: grid; place-items: center; color: #5b9cff; font: 800 44px/1 'Manrope', Arial, sans-serif; font-style: normal; }
 h1 { font-family: 'Manrope', Arial, sans-serif; font-weight: 800; font-style: normal; text-transform: none; letter-spacing: -.01em;
      font-size: 30px; line-height: 1.15; overflow-wrap: anywhere; }
-.desc { color: #9fb2d8; margin-top: 8px; white-space: pre-line; overflow-wrap: anywhere; }
+.desc { color: #9fb2d8; font-weight: 600; margin-top: 8px; white-space: pre-line; overflow-wrap: anywhere; }
 .promo { display: flex; align-items: center; gap: 12px; background: #5b9cff; color: #0d1729; text-decoration: none;
          font-weight: 700; border-radius: 16px; padding: 13px 16px; margin-bottom: 10px;
          box-shadow: 0 10px 24px -14px #5b9cff; }
@@ -52,7 +52,7 @@ a.row:active, .tile:active, .promo:active { transform: scale(.985); }
 .ic.brand svg { width: 24px; height: 24px; }
 .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .tx b { font-weight: 700; overflow-wrap: anywhere; }
-.tx small { color: #9fb2d8; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx small { color: #9fb2d8; font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 div.row .tx small, details .tx small { white-space: normal; }
 .go { color: #9fb2d8; font-size: 22px; line-height: 1; transition: transform .2s; }
 details.row { display: block; padding: 0; }
@@ -71,7 +71,7 @@ details[open] .go { transform: rotate(90deg); }
         text-align: center; border: 1px solid rgba(234,241,255,0.08); }
 .rate h2 { font-family: 'Manrope', Arial, sans-serif; font-weight: 800; font-style: normal; text-transform: none;
            letter-spacing: -.01em; font-size: 22px; }
-.rate .hint { color: #9fb2d8; font-size: 13px; margin-top: 2px; }
+.rate .hint { color: #9fb2d8; font-size: 13px; font-weight: 600; margin-top: 2px; }
 .stars { display: flex; justify-content: center; gap: 6px; margin: 12px 0 2px; }
 .stars button { background: none; border: 0; cursor: pointer; padding: 2px; color: #9fb2d8; transition: transform .12s; }
 .stars svg { width: 36px; height: 36px; display: block; }
@@ -84,7 +84,7 @@ details[open] .go { transform: rotate(90deg); }
 .cta.alt { background: rgba(234,241,255,0.07); color: #eaf1ff; }
 .small { display: inline-block; margin-top: 6px; font-size: 13px; color: #9fb2d8; }
 [hidden] { display: none !important; }
-footer { position: relative; z-index: 1; margin-top: auto; padding-top: 26px; font-size: 12px; color: #9fb2d8; }
+footer { position: relative; z-index: 1; margin-top: auto; padding-top: 26px; font-size: 12px; font-weight: 600; color: #9fb2d8; }
 footer a { color: inherit; }
 .fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .fx span { position: absolute; top: -40px; color: #5b9cff; animation: fall linear infinite; }
