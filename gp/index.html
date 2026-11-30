@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src 'self'">
 <title>Гп</title>
 <meta name="description" content="Гп">
 <meta property="og:title" content="Гп">
@@ -118,7 +118,7 @@ footer a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .fx { display: none; } }
 </style>
 </head>
-<body class="has-cover" data-fx="petals">
+<body class="has-cover" data-fx="petals" data-slug="gp">
 <div class="cover art"><svg viewBox="0 0 440 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#498c64"/><stop offset="1" stop-color="#89b49b"/></linearGradient></defs>
@@ -157,11 +157,28 @@ document.querySelectorAll("[data-copy]").forEach(function (b) {
            try { document.execCommand("copy"); } catch (x) {} document.body.removeChild(t); done(); }
   });
 });
+var hit = function (ev) {  // счётчик для статистики владельца (без личных данных)
+  var s = document.body.getAttribute("data-slug");
+  if (!s || !navigator.sendBeacon || location.protocol === "file:") return;
+  try { navigator.sendBeacon("/api/hit?s=" + encodeURIComponent(s) + "&e=" + ev); } catch (x) {}
+};
+hit("view");
+document.addEventListener("click", function (ev) {
+  var a = ev.target.closest ? ev.target.closest("a[href]") : null;
+  if (!a) return;
+  var h = a.getAttribute("href") || "", t = "";
+  var has = function (x) { return h.indexOf(x) >= 0; };
+  if (has("wa.me") || has("whatsapp")) t = "wa"; else if (has("instagram")) t = "ig";
+  else if (has("2gis")) t = "gis"; else if (h.indexOf("tel:") === 0) t = "tel"; else if (has("t.me")) t = "tg";
+  else if (has("maps")) t = "map";
+  if (t) hit(t);
+});
 document.querySelectorAll(".rate").forEach(function (r) {
   var stars = r.querySelectorAll("[data-s]");
   stars.forEach(function (b) {
     b.addEventListener("click", function () {
       var s = +b.getAttribute("data-s");
+      hit("star" + s);
       stars.forEach(function (x) { x.classList.toggle("on", +x.getAttribute("data-s") <= s); });
       r.querySelector(".rate-good").hidden = s < 4;
       r.querySelector(".rate-bad").hidden = s >= 4;
