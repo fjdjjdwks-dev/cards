@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'">
+<title>Гп</title>
+<meta name="description" content="Гп">
+<meta property="og:title" content="Гп">
+<meta property="og:description" content="Гп">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background-color: #0c0c0e; background-image: repeating-linear-gradient(45deg, rgba(245,241,232,0.05) 0 1px, transparent 1px 26px),repeating-linear-gradient(-45deg, rgba(245,241,232,0.05) 0 1px, transparent 1px 26px); color: #f5f1e8; min-height: 100vh;
+       font: 15px/1.45 'Manrope', -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+       display: flex; flex-direction: column; align-items: center; padding: 0 0 22px; }
+.cover { width: 100%; max-width: 520px; height: 190px; background-size: cover; background-position: center;
+         -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+main { position: relative; z-index: 1; width: 100%; max-width: 440px; padding: 34px 16px 0; }
+.cover.art svg { width: 100%; height: 100%; display: block; }
+.has-cover main { margin-top: -82px; padding-top: 0; }
+.head { text-align: center; margin-bottom: 20px; }
+.logo { width: 96px; height: 96px; border-radius: 26px; object-fit: cover; display: block; margin: 0 auto 16px;
+        background: #18181b; border: 3px solid #18181b; box-shadow: 0 12px 30px -12px rgba(0,0,0,.45); }
+.letter { display: grid; place-items: center; color: #c9a45c; font: 700 44px/1 'Playfair Display', Georgia, serif; font-style: normal; }
+h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-style: normal; text-transform: none; letter-spacing: 0;
+     font-size: 30px; line-height: 1.15; overflow-wrap: anywhere; }
+.desc { color: #a39e93; font-weight: 600; margin-top: 8px; white-space: pre-line; overflow-wrap: anywhere; }
+.promo { display: flex; align-items: center; gap: 12px; background: #c9a45c; color: #15120c; text-decoration: none;
+         font-weight: 700; border-radius: 16px; padding: 13px 16px; margin-bottom: 10px;
+         box-shadow: 0 10px 24px -14px #c9a45c; }
+.promo .ic { background: rgba(255,255,255,.18); color: inherit; }
+.promo span.t { flex: 1; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.tile { background: #18181b; color: #f5f1e8; text-decoration: none; border-radius: 18px; padding: 16px 10px 14px;
+        text-align: center; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 10px;
+        border: 1px solid rgba(245,241,232,0.08); box-shadow: 0 6px 18px -14px rgba(0,0,0,.35); }
+.tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tile .ic { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(245,241,232,0.08); background: transparent; }
+.row { display: flex; align-items: center; gap: 13px; background: #18181b; color: #f5f1e8; text-decoration: none;
+       border-radius: 16px; padding: 11px 14px 11px 11px; margin-bottom: 9px; border: 1px solid rgba(245,241,232,0.08);
+       box-shadow: 0 6px 18px -14px rgba(0,0,0,.35); }
+a.row:active, .tile:active, .promo:active { transform: scale(.985); }
+.ic { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 11px;
+      background: rgba(245,241,232,0.07); color: #f5f1e8; }
+.ic svg { width: 22px; height: 22px; }
+.ic.brand svg { width: 24px; height: 24px; }
+.tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tx b { font-weight: 700; overflow-wrap: anywhere; }
+.tx small { color: #a39e93; font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+div.row .tx small, details .tx small { white-space: normal; }
+.go { color: #a39e93; font-size: 22px; line-height: 1; transition: transform .2s; }
+.row.soon { justify-content: center; text-align: center; padding: 18px 14px; }
+details.row { display: block; padding: 0; }
+details summary { list-style: none; display: flex; align-items: center; gap: 13px; padding: 11px 14px 11px 11px; cursor: pointer; }
+details summary::-webkit-details-marker { display: none; }
+details[open] .go { transform: rotate(90deg); }
+.wifi-box { padding: 0 14px 14px 62px; }
+.wifi-box .net { color: #a39e93; font-size: 13px; margin-bottom: 6px; }
+.wifi-box .net b { color: #f5f1e8; }
+.pw { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: rgba(245,241,232,0.07);
+      border-radius: 12px; padding: 6px 6px 6px 12px; }
+.pw code { font: 700 16px/1.3 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.pw button { flex: none; border: 0; border-radius: 9px; padding: 8px 12px; font: inherit; font-weight: 700;
+             cursor: pointer; background: #c9a45c; color: #15120c; }
+.status { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px;
+          border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(245,241,232,0.1); color: #f5f1e8; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #2fbf5b; display: inline-block; }
+.status.closed i { background: #e5484d; }
+.sec { background: #18181b; color: #f5f1e8; border-radius: 20px; padding: 16px; margin: 4px 0 10px;
+       border: 1px solid rgba(245,241,232,0.08); }
+.sec h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-style: normal; text-transform: none;
+          letter-spacing: 0; font-size: 21px; margin-bottom: 10px; }
+.strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px;
+         -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip a { flex: none; width: 72%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; scroll-snap-align: start;
+           background: rgba(245,241,232,0.07); }
+.strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mi { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(245,241,232,0.08); }
+.mi:first-of-type { border-top: 0; }
+.mi img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; flex: none; }
+.mi .mt { flex: 1; min-width: 0; }
+.mi .mt b { display: block; overflow-wrap: anywhere; }
+.mi .mt small { display: block; color: #a39e93; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.mi .pr { flex: none; font-weight: 800; color: #f5f1e8; white-space: nowrap; }
+.sec details summary { list-style: none; cursor: pointer; text-align: center; font-weight: 700; padding: 10px 0 2px;
+                       color: #a39e93; }
+.sec details summary::-webkit-details-marker { display: none; }
+.sec details[open] summary { display: none; }
+.rate { background: #18181b; color: #f5f1e8; border-radius: 20px; padding: 20px 16px 18px; margin: 0 0 14px;
+        text-align: center; border: 1px solid rgba(245,241,232,0.08); }
+.rate h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-style: normal; text-transform: none;
+           letter-spacing: 0; font-size: 22px; }
+.rate .hint { color: #a39e93; font-size: 13px; font-weight: 600; margin-top: 2px; }
+.stars { display: flex; justify-content: center; gap: 6px; margin: 12px 0 2px; }
+.stars button { background: none; border: 0; cursor: pointer; padding: 2px; color: #a39e93; transition: transform .12s; }
+.stars svg { width: 36px; height: 36px; display: block; }
+.stars button.on { color: #c9a45c; }
+.stars button.on svg { fill: #c9a45c; }
+.stars button:active { transform: scale(1.18); }
+.rate p { margin: 12px 0; }
+.cta { display: block; background: #c9a45c; color: #15120c; text-decoration: none; font-weight: 700;
+       border-radius: 14px; padding: 13px 16px; margin-bottom: 8px; }
+.cta.alt { background: rgba(245,241,232,0.07); color: #f5f1e8; }
+.small { display: inline-block; margin-top: 6px; font-size: 13px; color: #a39e93; }
+[hidden] { display: none !important; }
+footer { position: relative; z-index: 1; margin-top: auto; padding-top: 26px; font-size: 12px; font-weight: 600; color: #a39e93; }
+footer a { color: inherit; }
+.fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.fx span { position: absolute; top: -40px; color: #c9a45c; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(115vh) rotate(320deg); } }
+@media (prefers-reduced-motion: reduce) { .fx { display: none; } }
+</style>
+</head>
+<body class="" data-fx="none">
+
+<main>
+  <div class="head">
+    <div class="logo letter">Г</div>
+    <h1>Гп</h1>
+    
+    
+  </div>
+  
+  
+  
+  
+  
+  
+  <div class="row soon"><span class="tx"><b>Скоро здесь появятся контакты ✨</b><small>Загляните чуть позже</small></span></div>
+</main>
+<footer>Сделано в <a href="https://t.me/kgcard_kg_bot" target="_blank" rel="noopener">BirTap</a></footer>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (b) {
+  b.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    var v = b.getAttribute("data-copy");
+    var done = function () { b.textContent = "Скопировано ✓"; setTimeout(function () { b.textContent = "Скопировать"; }, 1800); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(v).then(done, done); }
+    else { var t = document.createElement("textarea"); t.value = v; document.body.appendChild(t); t.select();
+           try { document.execCommand("copy"); } catch (x) {} document.body.removeChild(t); done(); }
+  });
+});
+document.querySelectorAll(".rate").forEach(function (r) {
+  var stars = r.querySelectorAll("[data-s]");
+  stars.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = +b.getAttribute("data-s");
+      stars.forEach(function (x) { x.classList.toggle("on", +x.getAttribute("data-s") <= s); });
+      r.querySelector(".rate-good").hidden = s < 4;
+      r.querySelector(".rate-bad").hidden = s >= 4;
+      r.querySelectorAll("[data-fb]").forEach(function (a) {
+        a.href = a.getAttribute("data-fb") + s + "_" + a.getAttribute("data-slug");
+      });
+      r.querySelectorAll("[data-wa]").forEach(function (a) {
+        a.href = a.getAttribute("data-wa") + "?text=" + encodeURIComponent(
+          "Здравствуйте! Оценка: " + s + " из 5. Хочу рассказать, что не понравилось: ");
+      });
+    });
+  });
+});
+(function () {
+  var st = document.querySelector(".status[data-open]");
+  if (!st) return;
+  var now = new Date(Date.now() + (360 + new Date().getTimezoneOffset()) * 60000);  // время в Бишкеке (UTC+6)
+  var toMin = function (t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; };
+  var o = toMin(st.getAttribute("data-open")), c = toMin(st.getAttribute("data-close"));
+  var days = st.getAttribute("data-days"), dow = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
+  var workDay = function (d) { return days === "all" || (days === "weekdays" && d >= 1 && d <= 5) || (days === "monsat" && d >= 1 && d <= 6); };
+  var open;
+  if (c > o) { open = workDay(dow) && m >= o && m < c; }
+  else { open = (workDay(dow) && m >= o) || (workDay((dow + 6) % 7) && m < c); }  // работает после полуночи
+  var when = "";
+  if (!open) {
+    if (workDay(dow) && m < o) { when = "в " + st.getAttribute("data-open"); }
+    else {
+      var names = ["в воскресенье", "в понедельник", "во вторник", "в среду", "в четверг", "в пятницу", "в субботу"];
+      for (var k = 1; k <= 7; k++) {
+        if (workDay((dow + k) % 7)) { when = (k === 1 ? "завтра" : names[(dow + k) % 7]) + " в " + st.getAttribute("data-open"); break; }
+      }
+    }
+  }
+  st.innerHTML = open ? "<i></i>Сейчас открыто · до " + st.getAttribute("data-close")
+                      : "<i></i>Сейчас закрыто · откроется " + when;
+  if (!open) st.className += " closed";
+  st.hidden = false;
+})();
+(function () {
+  var k = document.body.getAttribute("data-fx");
+  var ch = { snow: "❄", petals: "❀", sparkles: "✦", hearts: "♥" }[k];
+  if (!ch || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  var box = document.createElement("div"); box.className = "fx"; box.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < 18; i++) {
+    var s = document.createElement("span"); s.textContent = ch;
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.fontSize = (10 + Math.random() * 14) + "px";
+    s.style.opacity = (.3 + Math.random() * .5).toFixed(2);
+    s.style.animationDuration = (9 + Math.random() * 10) + "s";
+    s.style.animationDelay = (-Math.random() * 19) + "s";
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+})();
+</script>
+</body>
+</html>
