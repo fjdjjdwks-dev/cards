@@ -174,11 +174,17 @@ document.addEventListener("click", function (ev) {
   if (t) hit(t);
 });
 document.querySelectorAll(".rate").forEach(function (r) {
-  var stars = r.querySelectorAll("[data-s]");
+  var stars = r.querySelectorAll("[data-s]"), go = null;
   stars.forEach(function (b) {
     b.addEventListener("click", function () {
       var s = +b.getAttribute("data-s");
       hit("star" + s);
+      if (go) { clearTimeout(go); go = null; }
+      var g5 = r.querySelector(".go5"), gis = r.querySelector("[data-gis]");
+      if (g5) g5.hidden = s !== 5;
+      if (s === 5 && gis) {  // 5 звёзд — через секунду сами открываем 2ГИС
+        go = setTimeout(function () { hit("gis"); window.location.href = gis.getAttribute("href"); }, 1200);
+      }
       stars.forEach(function (x) { x.classList.toggle("on", +x.getAttribute("data-s") <= s); });
       r.querySelector(".rate-good").hidden = s < 4;
       r.querySelector(".rate-bad").hidden = s >= 4;

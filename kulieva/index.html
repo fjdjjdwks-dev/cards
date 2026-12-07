@@ -133,7 +133,8 @@ footer a { color: inherit; }
     <div class="stars" role="radiogroup" aria-label="Оценка"><button type="button" data-s="1" aria-label="1 из 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button type="button" data-s="2" aria-label="2 из 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button type="button" data-s="3" aria-label="3 из 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button type="button" data-s="4" aria-label="4 из 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></button><button type="button" data-s="5" aria-label="5 из 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></button></div>
     <div class="rate-good" hidden>
       <p>Спасибо! 🙏 Поделитесь, пожалуйста, отзывом — это очень нам поможет.</p>
-      <a class="cta" href="https://2gis.kg/bishkek/geo/70000001111420453?inv_by=88cc5d320cc34f1eab824c6624570953&amp;inv_ts=1796009752" target="_blank" rel="noopener">⭐ Оставить отзыв в 2ГИС</a>
+      <p class="go5" hidden>Открываю 2ГИС… Поставьте там ⭐⭐⭐⭐⭐ и напишите пару слов — 10 секунд.</p>
+      <a class="cta" data-gis href="https://2gis.kg/bishkek/geo/70000001111420453?inv_by=88cc5d320cc34f1eab824c6624570953&amp;inv_ts=1796009752" target="_blank" rel="noopener">⭐ Оставить отзыв в 2ГИС</a>
     </div>
     <div class="rate-bad" hidden>
       <p>Нам очень жаль 😔 Напишите руководителю, что пошло не так — мы постараемся всё исправить.</p>
@@ -177,11 +178,17 @@ document.addEventListener("click", function (ev) {
   if (t) hit(t);
 });
 document.querySelectorAll(".rate").forEach(function (r) {
-  var stars = r.querySelectorAll("[data-s]");
+  var stars = r.querySelectorAll("[data-s]"), go = null;
   stars.forEach(function (b) {
     b.addEventListener("click", function () {
       var s = +b.getAttribute("data-s");
       hit("star" + s);
+      if (go) { clearTimeout(go); go = null; }
+      var g5 = r.querySelector(".go5"), gis = r.querySelector("[data-gis]");
+      if (g5) g5.hidden = s !== 5;
+      if (s === 5 && gis) {  // 5 звёзд — через секунду сами открываем 2ГИС
+        go = setTimeout(function () { hit("gis"); window.location.href = gis.getAttribute("href"); }, 1200);
+      }
       stars.forEach(function (x) { x.classList.toggle("on", +x.getAttribute("data-s") <= s); });
       r.querySelector(".rate-good").hidden = s < 4;
       r.querySelector(".rate-bad").hidden = s >= 4;
