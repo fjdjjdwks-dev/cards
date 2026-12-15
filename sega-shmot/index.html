@@ -61,6 +61,25 @@ details summary { list-style: none; display: flex; align-items: center; gap: 13p
 details summary::-webkit-details-marker { display: none; }
 details[open] .go { transform: rotate(90deg); }
 .wifi-box { padding: 0 14px 14px 62px; }
+.nums { padding: 0 10px 10px 10px; display: grid; gap: 6px; }
+.demo { position: sticky; top: 0; z-index: 5; text-align: center; padding: 7px 10px; font-size: 13px; font-weight: 700;
+  background: #ffd84d; color: #3a2d00; }
+.rv { background: #342e25; color: #f5f5f7; border-radius: 16px; padding: 13px 15px; margin-bottom: 8px; }
+.rv .st { color: #f5b301; letter-spacing: 1px; font-size: 14px; }
+.rv p { margin: 5px 0 4px; font-size: 14.5px; line-height: 1.45; }
+.rv small { color: #b0b0b8; font-size: 13px; }
+.book { padding: 0 14px 14px; display: grid; gap: 8px; }
+.book label { font-size: 13px; color: #b0b0b8; display: grid; gap: 4px; }
+.book input, .book select { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(245,245,247,0.08);
+  background: rgba(245,245,247,0.07); color: #f5f5f7; width: 100%; box-sizing: border-box; }
+.book .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.book button { font: inherit; font-weight: 700; font-size: 15px; padding: 13px; border: 0; border-radius: 14px;
+  background: #25D366; color: #fff; cursor: pointer; }
+.nums a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px;
+  border-radius: 12px; background: rgba(245,245,247,0.07); color: #f5f5f7; text-decoration: none; }
+.nums a:active { transform: scale(.985); }
+.nums b { font-weight: 600; font-size: 15px; }
+.nums small { color: #b0b0b8; font-size: 13px; white-space: nowrap; }
 .wifi-box .net { color: #b0b0b8; font-size: 13px; margin-bottom: 6px; }
 .wifi-box .net b { color: #f5f5f7; }
 .pw { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: rgba(245,245,247,0.07);
@@ -119,6 +138,7 @@ footer a { color: inherit; }
 </style>
 </head>
 <body class="has-cover" data-fx="none" data-slug="sega-shmot">
+
 <div class="cover art"><svg viewBox="0 0 440 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#c9a45c"/><stop offset="1" stop-color="#dcc495"/></linearGradient></defs>
@@ -141,7 +161,9 @@ footer a { color: inherit; }
   
   
   
+  
   <a class="row" href="https://wa.me/996600600814" target="_blank" rel="noopener"><span class="ic brand" style="background:#25D366"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="1.8" d="M4 20.2 5.2 16A8.4 8.4 0 1 1 8.3 19z"/><path fill="#fff" d="M9.3 8.2c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .5-.2 1.2-.8 1.6-.6.4-1.6.6-3.5-.3a9 9 0 0 1-3.6-3.5c-.8-1.5-.6-2.6-.3-3.1z"/></svg></span><span class="tx"><b>Написать в WhatsApp</b><small>+996 600 600 814</small></span><span class="go">›</span></a><a class="row" href="https://instagram.com/Sega_shmot" target="_blank" rel="noopener"><span class="ic brand" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r=".9" fill="#fff" stroke="none"/></svg></span><span class="tx"><b>Мы в Instagram</b><small>@Sega_shmot</small></span><span class="go">›</span></a><a class="row" href="https://www.tiktok.com/@Sega_shmot" target="_blank" rel="noopener"><span class="ic brand" style="background:#111111"><svg viewBox="0 0 24 24"><path fill="#fff" d="M16 3c.3 2.2 1.7 3.7 4 3.9v3.1a7 7 0 0 1-4-1.3v6.3a5.8 5.8 0 1 1-5-5.7v3.2a2.7 2.7 0 1 0 1.9 2.6V3z"/></svg></span><span class="tx"><b>Мы в TikTok</b><small>@Sega_shmot</small></span><span class="go">›</span></a>
+  
   
   
 </main>
