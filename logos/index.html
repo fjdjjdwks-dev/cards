@@ -134,6 +134,15 @@ footer a { color: inherit; }
 .fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .fx span { position: absolute; top: -40px; color: #ff6b9a; animation: fall linear infinite; }
 @keyframes fall { to { transform: translateY(115vh) rotate(320deg); } }
+.fx span.sf { top: -120px; display: flex; flex-direction: column; align-items: center; animation-name: hail; }
+.fx span.sf u { display: block; width: 2px; border-radius: 2px; background: linear-gradient(to bottom, transparent, #ff6b9a); }
+.fx span.sf b { display: block; font-weight: 400; line-height: 1; margin-top: -4px; color: #f5b52a;
+  text-shadow: 0 0 6px #ff6b9a, 0 0 14px #ff6b9a; }
+@keyframes hail { from { transform: translate(0, 0) rotate(14deg); } to { transform: translate(-30vh, 125vh) rotate(14deg); } }
+.fx span.bb { top: auto; bottom: -40px; border-radius: 50%; border: 1.5px solid #ff6b9a;
+  background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.75), transparent 38%); animation-name: rise; }
+@keyframes rise { 0% { transform: translate(0, 0); } 50% { transform: translate(14px, -58vh); }
+  100% { transform: translate(-6px, -118vh); } }
 @media (prefers-reduced-motion: reduce) { .fx { display: none; } }
 </style>
 </head>
@@ -249,15 +258,27 @@ document.querySelectorAll(".rate").forEach(function (r) {
 (function () {
   var k = document.body.getAttribute("data-fx");
   var ch = { snow: "❄", petals: "❀", sparkles: "✦", hearts: "♥" }[k];
-  if (!ch || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  if (!(ch || k === "starfall" || k === "bubbles") ||
+      (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
   var box = document.createElement("div"); box.className = "fx"; box.setAttribute("aria-hidden", "true");
-  for (var i = 0; i < 18; i++) {
-    var s = document.createElement("span"); s.textContent = ch;
-    s.style.left = (Math.random() * 100) + "%";
-    s.style.fontSize = (10 + Math.random() * 14) + "px";
-    s.style.opacity = (.3 + Math.random() * .5).toFixed(2);
-    s.style.animationDuration = (9 + Math.random() * 10) + "s";
-    s.style.animationDelay = (-Math.random() * 19) + "s";
+  var R = Math.random, n = k === "bubbles" ? 14 : k === "starfall" ? 16 : 18;
+  for (var i = 0; i < n; i++) {
+    var s = document.createElement("span");
+    if (k === "starfall") {  // звезда со светящимся хвостом
+      s.className = "sf";
+      s.innerHTML = '<u style="height:' + (35 + R() * 55) + 'px"></u><b style="font-size:' + (9 + R() * 11) + 'px">★</b>';
+      s.style.left = (R() * 120) + "%";
+      s.style.opacity = (.55 + R() * .45).toFixed(2);
+      s.style.animationDuration = (2.2 + R() * 2.6) + "s";
+      s.style.animationDelay = (-R() * 5) + "s";
+    } else {
+      if (k === "bubbles") { s.className = "bb"; s.style.width = s.style.height = (8 + R() * 22) + "px"; }
+      else { s.textContent = ch; s.style.fontSize = (10 + R() * 14) + "px"; }
+      s.style.left = (R() * 100) + "%";
+      s.style.opacity = (.3 + R() * .5).toFixed(2);
+      s.style.animationDuration = (9 + R() * 10) + "s";
+      s.style.animationDelay = (-R() * 19) + "s";
+    }
     box.appendChild(s);
   }
   document.body.appendChild(box);
