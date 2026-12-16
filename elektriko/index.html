@@ -132,14 +132,14 @@ details[open] .go { transform: rotate(90deg); }
 footer { position: relative; z-index: 1; margin-top: auto; padding-top: 26px; font-size: 12px; font-weight: 600; color: #a9b0c8; }
 footer a { color: inherit; }
 .fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-.fx span { position: absolute; top: -40px; color: #cfd8ff; animation: fall linear infinite; }
+.fx span { position: absolute; top: -40px; color: #ffd84d; animation: fall linear infinite; }
 @keyframes fall { to { transform: translateY(115vh) rotate(320deg); } }
 .fx span.sf { top: -120px; display: flex; flex-direction: column; align-items: center; animation-name: hail; }
-.fx span.sf u { display: block; width: 2px; border-radius: 2px; background: linear-gradient(to bottom, transparent, #cfd8ff); }
+.fx span.sf u { display: block; width: 2px; border-radius: 2px; background: linear-gradient(to bottom, transparent, #ffd84d); }
 .fx span.sf b { display: block; font-weight: 400; line-height: 1; margin-top: -4px; color: #fff6c8;
-  text-shadow: 0 0 6px #cfd8ff, 0 0 14px #cfd8ff; }
+  text-shadow: 0 0 6px #ffd84d, 0 0 14px #ffd84d; }
 @keyframes hail { from { transform: translate(0, 0) rotate(14deg); } to { transform: translate(-30vh, 125vh) rotate(14deg); } }
-.fx span.bb { top: auto; bottom: -40px; border-radius: 50%; border: 1.5px solid #cfd8ff;
+.fx span.bb { top: auto; bottom: -40px; border-radius: 50%; border: 1.5px solid #ffd84d;
   background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.75), transparent 38%); animation-name: rise; }
 @keyframes rise { 0% { transform: translate(0, 0); } 50% { transform: translate(14px, -58vh); }
   100% { transform: translate(-6px, -118vh); } }
@@ -164,7 +164,7 @@ canvas.hole { position: absolute; left: 0; top: 0; width: 100%; height: 300px; z
 @media (prefers-reduced-motion: reduce) { .sky i { animation: none !important; } .sky .cm { display: none; } }
 </style>
 </head>
-<body class=" sky-hole" data-fx="sparkles" data-slug="elektriko" data-sky="hole" data-hole="110,150,255|255,255,255">
+<body class=" sky-hole" data-fx="starfall" data-slug="elektriko" data-sky="hole" data-hole="110,150,255|255,255,255">
 
 
 <main>
