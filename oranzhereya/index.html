@@ -230,17 +230,17 @@ document.querySelectorAll(".rate").forEach(function (r) {
   var open;
   if (c > o) { open = workDay(dow) && m >= o && m < c; }
   else { open = (workDay(dow) && m >= o) || (workDay((dow + 6) % 7) && m < c); }  // работает после полуночи
-  var when = "";
+  var when = "", h24 = st.getAttribute("data-close") === "24:00";  // круглосуточно
   if (!open) {
     if (workDay(dow) && m < o) { when = "в " + st.getAttribute("data-open"); }
     else {
       var names = ["в воскресенье", "в понедельник", "во вторник", "в среду", "в четверг", "в пятницу", "в субботу"];
       for (var k = 1; k <= 7; k++) {
-        if (workDay((dow + k) % 7)) { when = (k === 1 ? "завтра" : names[(dow + k) % 7]) + " в " + st.getAttribute("data-open"); break; }
+        if (workDay((dow + k) % 7)) { when = (k === 1 ? "завтра" : names[(dow + k) % 7]) + (h24 ? "" : " в " + st.getAttribute("data-open")); break; }
       }
     }
   }
-  st.innerHTML = open ? "<i></i>Сейчас открыто · до " + st.getAttribute("data-close")
+  st.innerHTML = open ? "<i></i>Сейчас открыто · " + (h24 ? "круглосуточно" : "до " + st.getAttribute("data-close"))
                       : "<i></i>Сейчас закрыто · откроется " + when;
   if (!open) st.className += " closed";
   st.hidden = false;
